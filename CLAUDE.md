@@ -51,7 +51,7 @@ Code fences are highlighted at build time by `rehype-pretty-code` (Shiki). Headi
 - MDX plugins in `next.config.ts` are referenced by string name with JSON-serializable options. Turbopack cannot take plugin functions.
 - Segments that set `openGraph` replace the parent's object entirely. Build page metadata with `pageMetadata()`, or spread `sharedOpenGraph`.
 - Dynamic metadata image routes need their own `generateStaticParams` (see `src/app/blog/[slug]/opengraph-image.tsx`) or they render on demand.
-- `src/app/template.tsx` mounts the `tailwindcss-intersect` observer. It remounts on every navigation, which re-binds `intersect:*` classes on new pages.
+- Scroll reveals use the `reveal` utility in `src/css/global.css`: a native scroll-driven animation (`animation-timeline: view()`), no JS.
 - Links styled as buttons use `buttonVariants()` on `<Link>`/`<a>`. Never nest a `<Button>` inside a link, and never use `render={<a />}` on Button (Base UI forces `role="button"`).
 - For lists of link `Item`s use `<ul>`/`<li>`, not `ItemGroup`: its `role="list"` does not allow `<a>` children (fails axe `aria-required-children`).
 - JSON-LD author references use the shared `author` object (stable `@id`) from `src/features/JsonLD/JsonLD.tsx`.

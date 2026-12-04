@@ -6,7 +6,7 @@ import { cn } from "@/shadcn/lib/utils";
 
 export function CTA() {
   return (
-    <section className="rounded-3xl bg-primary p-8 text-center text-primary-foreground shadow-2xl intersect:motion-preset-blur-up-lg intersect-once md:p-16">
+    <section className="rounded-3xl bg-primary p-8 text-center text-primary-foreground shadow-2xl reveal md:p-16">
       <h2 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
         Let&apos;s talk
       </h2>

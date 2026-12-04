@@ -2,7 +2,7 @@ export function About() {
   return (
     <section
       aria-labelledby="about-heading"
-      className="mx-auto flex max-w-prose flex-col gap-4 text-pretty text-lg text-muted-foreground intersect:motion-preset-blur-up intersect-once"
+      className="mx-auto flex max-w-prose flex-col gap-4 text-pretty text-lg text-muted-foreground reveal"
     >
       <h2
         id="about-heading"

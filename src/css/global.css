@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "tailwindcss-intersect";
 
 @plugin "@tailwindcss/typography";
 @plugin "tailwindcss-motion";
@@ -140,4 +139,22 @@
 }
 [data-rehype-pretty-code-figure] [data-highlighted-chars] {
   @apply rounded bg-foreground/15 px-1;
+}
+
+/* Decorative, so browsers without scroll-driven animations just show the content */
+@utility reveal {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+  }
 }

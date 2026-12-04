@@ -11,7 +11,7 @@ const footerLinks = [
 export function Footer() {
   return (
     <footer className="flex items-center justify-between gap-4 py-4 text-sm text-muted-foreground">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 intersect:motion-preset-blur-right intersect-once">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 reveal">
         <p>
           © {new Date().getFullYear()} {site.name}
         </p>

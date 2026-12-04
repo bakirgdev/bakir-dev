@@ -233,9 +233,6 @@ importers:
       shiki:
         specifier: ^4.6.0
         version: 4.6.0
-      tailwindcss-intersect:
-        specifier: ^3.0.0
-        version: 3.0.0(tailwindcss@4.3.5)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -2438,11 +2435,6 @@ packages:
     engines: {node: '>=10.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
-
-  tailwindcss-intersect@3.0.0:
-    resolution: {integrity: sha512-TSzO4z3iQ8zqF/DJXxqQXMkFfOhRGYK5MnArmxzF766fG7FuJVyNSyxg6w/6g8kKypT9wD6zG4qneb7k4So9yw==}
-    peerDependencies:
-      tailwindcss: '>=4.0.0'
 
   tailwindcss-motion@1.1.1:
     resolution: {integrity: sha512-CeeQAc5o31BuEPMyWdq/786X7QWNeifa+8khfu74Fs8lGkgEwjNYv6dGv+lRFS8FWXV5dp7F3AU9JjBXjiaQfw==}
@@ -4983,10 +4975,6 @@ snapshots:
       '@babel/core': 7.29.17
 
   systeminformation@5.33.31: {}
-
-  tailwindcss-intersect@3.0.0(tailwindcss@4.3.5):
-    dependencies:
-      tailwindcss: 4.3.5
 
   tailwindcss-motion@1.1.1(tailwindcss@4.3.5):
     dependencies:

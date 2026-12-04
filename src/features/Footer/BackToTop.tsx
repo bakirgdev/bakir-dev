@@ -18,7 +18,7 @@ export function BackToTop() {
         })
       }
       aria-label="Back to top"
-      className="intersect:motion-preset-blur-left intersect-once"
+      className="reveal"
     >
       <HugeiconsIcon icon={ArrowUp02Icon} />
     </Button>
