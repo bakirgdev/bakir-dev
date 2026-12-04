@@ -7,7 +7,7 @@ import {
   WhatsappBusinessIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import PageHeading from "@/features/PageHeading/PageHeading";
+import { PageHeading } from "@/features/PageHeading/PageHeading";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import {
@@ -20,8 +20,7 @@ import {
 
 export const metadata = pageMetadata({
   title: "Links",
-  description:
-    "Links to connect with me online. Explore my GitHub, LinkedIn, and more. Feel free to reach out!",
+  description: "Email, GitHub, LinkedIn, WhatsApp and other ways to reach me.",
   path: "/links",
 });
 

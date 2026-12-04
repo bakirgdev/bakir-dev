@@ -22,7 +22,7 @@ export function CTA() {
           "h-12 rounded-xl px-5 text-lg font-semibold",
         )}
       >
-        Links & Contact
+        Get in touch
         <HugeiconsIcon icon={ArrowRight01Icon} data-icon="inline-end" />
       </Link>
     </section>

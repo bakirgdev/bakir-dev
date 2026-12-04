@@ -2,7 +2,7 @@ export type CredentialTag =
   | "GitHub"
   | "HubSpot"
   | "Anthropic"
-  | "TotalTypescript"
+  | "Total TypeScript"
   | "AI Hero"
   | "Google Cloud";
 
@@ -12,12 +12,11 @@ export interface Credential {
   image: string;
   verify: string;
   tags: CredentialTag[];
-  // Free courses without a verifiable completion record: `verify` links to the course page.
+  // No verifiable completion record: `verify` links to the course page.
   course?: boolean;
 }
 
 export const myCredentials: Credential[] = [
-  // ANTHROPIC
   {
     name: "Claude 101",
     description:
@@ -161,7 +160,6 @@ export const myCredentials: Credential[] = [
     verify: "https://verify.skilljar.com/c/5zgm42m3o54q",
     tags: ["Anthropic"],
   },
-  // GITHUB
   {
     name: "GitHub Foundations",
     description:
@@ -171,7 +169,6 @@ export const myCredentials: Credential[] = [
       "https://www.credly.com/badges/6e715e2b-cb75-4c1b-9a2f-aa4610e2c8fc",
     tags: ["GitHub"],
   },
-  // GOOGLE CLOUD
   {
     name: "Introduction to Large Language Models",
     description:
@@ -199,7 +196,6 @@ export const myCredentials: Credential[] = [
       "https://www.skills.google/public_profiles/480398c5-ca1f-41e6-8d91-d662e7a197fa/badges/17719291",
     tags: ["Google Cloud"],
   },
-  // HUBSPOT
   {
     name: "Digital Marketing",
     description:
@@ -209,7 +205,6 @@ export const myCredentials: Credential[] = [
       "https://app-eu1.hubspot.com/academy/achievements/h7mvzl5k/en/1/bakir-gracic/digital-marketing",
     tags: ["HubSpot"],
   },
-  // AI HERO
   {
     name: "LLM Fundamentals",
     description:
@@ -245,13 +240,12 @@ export const myCredentials: Credential[] = [
     tags: ["AI Hero"],
     course: true,
   },
-  // TOTAL TYPESCRIPT
   {
     name: "Beginner's TypeScript",
     description: "Hands-on practice with the foundations of TypeScript.",
     image: "/static/images/credentials/totaltypescript/beginner-s-ts.png",
     verify: "https://www.totaltypescript.com/tutorials/beginners-typescript",
-    tags: ["TotalTypescript"],
+    tags: ["Total TypeScript"],
     course: true,
   },
   {
@@ -261,7 +255,7 @@ export const myCredentials: Credential[] = [
     image: "/static/images/credentials/totaltypescript/solving-ts-errors.webp",
     verify:
       "https://www.totaltypescript.com/tutorials/solving-typescript-errors",
-    tags: ["TotalTypescript"],
+    tags: ["Total TypeScript"],
     course: true,
   },
   {
@@ -269,7 +263,7 @@ export const myCredentials: Credential[] = [
     description: "Typing React components, hooks and props with TypeScript.",
     image: "/static/images/credentials/totaltypescript/react-with-ts.webp",
     verify: "https://www.totaltypescript.com/tutorials/react-with-typescript",
-    tags: ["TotalTypescript"],
+    tags: ["Total TypeScript"],
     course: true,
   },
   {
@@ -278,7 +272,7 @@ export const myCredentials: Credential[] = [
       "Validating data at runtime with Zod and inferring types from schemas.",
     image: "/static/images/credentials/totaltypescript/zod.png",
     verify: "https://www.totaltypescript.com/tutorials/zod",
-    tags: ["TotalTypescript"],
+    tags: ["Total TypeScript"],
     course: true,
   },
 ];

@@ -32,7 +32,7 @@ async function readPost(slug: string): Promise<Post> {
   };
 }
 
-// Newest first. Each post is an `.mdx` file exporting `metadata`, so adding a post needs no registration.
+// Newest first.
 export const getPosts = cache(async (): Promise<Post[]> => {
   const files = await readdir(postsDirectory);
   const posts = await Promise.all(

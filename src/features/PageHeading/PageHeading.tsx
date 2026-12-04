@@ -1,4 +1,4 @@
-export default function PageHeading({
+export function PageHeading({
   title,
   subtitle,
 }: {
@@ -11,7 +11,7 @@ export default function PageHeading({
         {title}
       </h1>
       {subtitle && (
-        <p className="text-muted-foreground text-lg mt-2 motion-preset-blur-down-lg motion-delay-100">
+        <p className="mt-2 text-lg text-muted-foreground motion-preset-blur-down-lg motion-delay-100">
           {subtitle}
         </p>
       )}

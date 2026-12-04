@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function A({ href = "", ...props }: React.ComponentProps<"a">) {
+export function A({ href = "", ...props }: React.ComponentProps<"a">) {
   if (href.startsWith("/") && !href.startsWith("//")) {
     return <Link href={href} {...props} />;
   }

@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shadcn/components/ui/button";
 
-export default function Pre(props: React.ComponentProps<"pre">) {
+export function Pre(props: React.ComponentProps<"pre">) {
   const [isCopied, setIsCopied] = useState(false);
   const preRef = useRef<HTMLPreElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);

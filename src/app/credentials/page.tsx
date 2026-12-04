@@ -1,5 +1,5 @@
 import { CredentialsView } from "@/features/Credentials/CredentialsView";
-import PageHeading from "@/features/PageHeading/PageHeading";
+import { PageHeading } from "@/features/PageHeading/PageHeading";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -14,7 +14,7 @@ export default function CredentialsPage() {
     <section>
       <PageHeading
         title="Credentials"
-        subtitle="Check out where I validated my skills and experience"
+        subtitle="Certifications, badges and courses I have completed"
       />
 
       <CredentialsView />

@@ -1,8 +1,8 @@
 import "@/css/global.css";
 import type { Metadata, Viewport } from "next";
 import { Public_Sans } from "next/font/google";
-import Footer from "@/features/Footer/Footer";
-import Navbar from "@/features/Navbar/Navbar";
+import { Footer } from "@/features/Footer/Footer";
+import { Navbar } from "@/features/Navbar/Navbar";
 import { rssAlternate, sharedOpenGraph } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
