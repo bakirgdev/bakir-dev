@@ -21,7 +21,7 @@ export const myCredentials: Credential[] = [
     name: "Claude 101",
     description:
       "Using Claude for everyday tasks, its core features and resources for advanced topics.",
-    image: "/static/images/credentials/anthropic/claude-101.png",
+    image: "/static/images/credentials/anthropic/claude-101.webp",
     verify: "https://verify.skilljar.com/c/xjfd44kpivr4",
     tags: ["Anthropic"],
   },
@@ -29,7 +29,7 @@ export const myCredentials: Credential[] = [
     name: "Claude Code 101",
     description:
       "Using Claude Code effectively in a daily development workflow and core coding tasks.",
-    image: "/static/images/credentials/anthropic/claude-code-101.png",
+    image: "/static/images/credentials/anthropic/claude-code-101.webp",
     verify: "https://verify.skilljar.com/c/j5d7y276kvjk",
     tags: ["Anthropic"],
   },
@@ -37,7 +37,7 @@ export const myCredentials: Credential[] = [
     name: "Claude Platform 101",
     description:
       "Building on the Claude Developer Platform from the ground up.",
-    image: "/static/images/credentials/anthropic/claude-platform-101.png",
+    image: "/static/images/credentials/anthropic/claude-platform-101.webp",
     verify: "https://verify.skilljar.com/c/v9xkz7z35kzp",
     tags: ["Anthropic"],
   },
@@ -46,32 +46,32 @@ export const myCredentials: Credential[] = [
     description:
       "Working with Claude on real files, the Cowork loop and steering multi-step work responsibly.",
     image:
-      "/static/images/credentials/anthropic/introduction-to-claude-cowork.png",
+      "/static/images/credentials/anthropic/introduction-to-claude-cowork.webp",
     verify: "https://verify.skilljar.com/c/yi9qnjmjpd6n",
     tags: ["Anthropic"],
   },
   {
-    name: "Claude Code in Action",
+    name: "Claude Code in action",
     description:
       "Integrating Claude Code into a development workflow through practical coding tasks.",
-    image: "/static/images/credentials/anthropic/claude-code-in-action.png",
+    image: "/static/images/credentials/anthropic/claude-code-in-action.webp",
     verify: "https://verify.skilljar.com/c/d8dr8asiyoi7",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency: Framework & Foundations",
+    name: "AI Fluency: Framework and foundations",
     description:
       "Collaborating with AI effectively, efficiently, ethically and safely in real work.",
     image:
-      "/static/images/credentials/anthropic/ai-fluency-framework-and-foundations.png",
+      "/static/images/credentials/anthropic/ai-fluency-framework-and-foundations.webp",
     verify: "https://verify.skilljar.com/c/9ydycggexgs4",
     tags: ["Anthropic"],
   },
   {
-    name: "Building with the Anthropic API",
-    description: "Integrating Claude into applications with the Anthropic API.",
+    name: "Building with the Claude API",
+    description: "Integrating Claude into applications with the Claude API.",
     image:
-      "/static/images/credentials/anthropic/building-with-the-anthropic-api.png",
+      "/static/images/credentials/anthropic/building-with-the-claude-api.webp",
     verify: "https://verify.skilljar.com/c/z8bmfny2qvov",
     tags: ["Anthropic"],
   },
@@ -80,42 +80,43 @@ export const myCredentials: Credential[] = [
     description:
       "Building MCP servers and clients in Python with the core primitives that connect Claude to services.",
     image:
-      "/static/images/credentials/anthropic/introduction-to-model-context-protocol.png",
+      "/static/images/credentials/anthropic/introduction-to-model-context-protocol.webp",
     verify: "https://verify.skilljar.com/c/8ce3xgsqzw9t",
     tags: ["Anthropic"],
   },
   {
-    name: "Model Context Protocol: Advanced Topics",
+    name: "Model Context Protocol: Advanced topics",
     description:
       "Production MCP patterns: sampling, notifications, file access and transports.",
     image:
-      "/static/images/credentials/anthropic/model-context-protocol-advanced-topics.png",
+      "/static/images/credentials/anthropic/model-context-protocol-advanced-topics.webp",
     verify: "https://verify.skilljar.com/c/p2q8sgfvk9gs",
     tags: ["Anthropic"],
   },
   {
-    name: "Introduction to Agent Skills",
+    name: "Introduction to agent skills",
     description:
       "Building, configuring and sharing Claude Code skills across teams and workflows.",
     image:
-      "/static/images/credentials/anthropic/introduction-to-agent-skills.png",
+      "/static/images/credentials/anthropic/introduction-to-agent-skills.webp",
     verify: "https://verify.skilljar.com/c/y5wcgv42x472",
     tags: ["Anthropic"],
   },
   {
-    name: "Introduction to Subagents",
+    name: "Introduction to subagents",
     description:
       "Using and creating Claude Code subagents to delegate tasks and manage context.",
-    image: "/static/images/credentials/anthropic/introduction-to-subagents.png",
+    image:
+      "/static/images/credentials/anthropic/introduction-to-subagents.webp",
     verify: "https://verify.skilljar.com/c/ma82hiuzmwjv",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Capabilities and Limitations",
+    name: "AI capabilities and limitations",
     description:
       "How AI works, where its core capabilities are strong and where its limits appear.",
     image:
-      "/static/images/credentials/anthropic/ai-capabilities-and-limitations.png",
+      "/static/images/credentials/anthropic/ai-capabilities-and-limitations.webp",
     verify: "https://verify.skilljar.com/c/hbfffkhj7qof",
     tags: ["Anthropic"],
   },
@@ -123,40 +124,41 @@ export const myCredentials: Credential[] = [
     name: "Teaching AI Fluency",
     description:
       "Teaching and assessing AI fluency in instructor-led settings.",
-    image: "/static/images/credentials/anthropic/teaching-ai-fluency.png",
+    image: "/static/images/credentials/anthropic/teaching-ai-fluency.webp",
     verify: "https://verify.skilljar.com/c/sbk47p5oahb7",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency for Educators",
+    name: "AI Fluency for educators",
     description:
       "Applying AI fluency to teaching practice and institutional strategy.",
-    image: "/static/images/credentials/anthropic/ai-fluency-for-educators.png",
+    image: "/static/images/credentials/anthropic/ai-fluency-for-educators.webp",
     verify: "https://verify.skilljar.com/c/akngyteyhdaz",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency for Students",
+    name: "AI Fluency for students",
     description:
       "Responsible AI use for learning, career planning and academic work.",
-    image: "/static/images/credentials/anthropic/ai-fluency-for-students.png",
+    image: "/static/images/credentials/anthropic/ai-fluency-for-students.webp",
     verify: "https://verify.skilljar.com/c/e7gueh3kxcqf",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency for Nonprofits",
+    name: "AI Fluency for nonprofits",
     description:
       "Using AI to increase nonprofit impact and efficiency while staying true to the mission.",
-    image: "/static/images/credentials/anthropic/ai-fluency-for-nonprofits.png",
+    image:
+      "/static/images/credentials/anthropic/ai-fluency-for-nonprofits.webp",
     verify: "https://verify.skilljar.com/c/mf259x5krkj8",
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency for Small Businesses",
+    name: "AI Fluency for small businesses",
     description:
       "Practical AI collaboration skills for small business teams through the 4D Framework.",
     image:
-      "/static/images/credentials/anthropic/ai-fluency-for-small-businesses.png",
+      "/static/images/credentials/anthropic/ai-fluency-for-small-businesses.webp",
     verify: "https://verify.skilljar.com/c/5zgm42m3o54q",
     tags: ["Anthropic"],
   },
