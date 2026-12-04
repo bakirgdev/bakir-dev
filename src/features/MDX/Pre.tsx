@@ -38,7 +38,7 @@ export function Pre(props: React.ComponentProps<"pre">) {
         size="icon-sm"
         onClick={handleCopy}
         aria-label={isCopied ? "Copied" : "Copy code"}
-        className="absolute top-2 right-2 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
+        className="absolute top-2 right-2 transition-opacity dark:bg-muted [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:focus-visible:opacity-100"
       >
         <HugeiconsIcon icon={isCopied ? CheckmarkCircle02Icon : Copy01Icon} />
       </Button>
