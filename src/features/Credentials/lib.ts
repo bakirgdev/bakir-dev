@@ -2,7 +2,6 @@ export type CredentialTag =
   | "GitHub"
   | "HubSpot"
   | "Anthropic"
-  | "Anthropic (Partners)"
   | "TotalTypescript"
   | "AI Hero"
   | "Google Cloud";
@@ -18,17 +17,6 @@ export interface Credential {
 }
 
 export const myCredentials: Credential[] = [
-  // ANTHROPIC PARTNERS
-  {
-    name: "Claude Partner Badge (Claude Code)",
-    description:
-      "Partner-exclusive badge for end-to-end governance of Claude Code in teams and enterprises.",
-    image:
-      "/static/images/credentials/anthropic_partners/claude-partner-badge-claude-code.png",
-    verify:
-      "https://www.credly.com/badges/6cec1cf5-f8be-4bb0-999a-e1295e8fd5bc/public_url",
-    tags: ["Anthropic (Partners)"],
-  },
   // ANTHROPIC
   {
     name: "Claude 101",
@@ -173,6 +161,16 @@ export const myCredentials: Credential[] = [
     verify: "https://verify.skilljar.com/c/5zgm42m3o54q",
     tags: ["Anthropic"],
   },
+  // GITHUB
+  {
+    name: "GitHub Foundations",
+    description:
+      "Foundational GitHub products and concepts for collaborating and contributing on GitHub.",
+    image: "/static/images/credentials/github/github-foundations.png",
+    verify:
+      "https://www.credly.com/badges/6e715e2b-cb75-4c1b-9a2f-aa4610e2c8fc",
+    tags: ["GitHub"],
+  },
   // GOOGLE CLOUD
   {
     name: "Introduction to Large Language Models",
@@ -200,16 +198,6 @@ export const myCredentials: Credential[] = [
     verify:
       "https://www.skills.google/public_profiles/480398c5-ca1f-41e6-8d91-d662e7a197fa/badges/17719291",
     tags: ["Google Cloud"],
-  },
-  // GITHUB
-  {
-    name: "GitHub Foundations",
-    description:
-      "Foundational GitHub products and concepts for collaborating and contributing on GitHub.",
-    image: "/static/images/credentials/github/github-foundations.png",
-    verify:
-      "https://www.credly.com/badges/6e715e2b-cb75-4c1b-9a2f-aa4610e2c8fc",
-    tags: ["GitHub"],
   },
   // HUBSPOT
   {
