@@ -18,12 +18,12 @@ export interface Credential {
 
 export const myCredentials: Credential[] = [
   {
-    name: "Claude 101",
-    description:
-      "Using Claude for everyday tasks, its core features and resources for advanced topics.",
-    image: "/static/images/credentials/anthropic/claude-101.webp",
+    name: "Building with the Claude API",
+    description: "Integrating Claude into applications with the Claude API.",
+    image:
+      "/static/images/credentials/anthropic/building-with-the-claude-api.webp",
     verify:
-      "https://academy.claude.com/verify/0cbeec1f6afc559d6c6108268b61c540",
+      "https://academy.claude.com/verify/44276e3ca498d70aedcd0d56c05a2086",
     tags: ["Anthropic"],
   },
   {
@@ -45,22 +45,12 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
-    name: "Introduction to Claude Cowork",
+    name: "Claude 101",
     description:
-      "Working with Claude on real files, the Cowork loop and steering multi-step work responsibly.",
-    image:
-      "/static/images/credentials/anthropic/introduction-to-claude-cowork.webp",
+      "Using Claude for everyday tasks, its core features and resources for advanced topics.",
+    image: "/static/images/credentials/anthropic/claude-101.webp",
     verify:
-      "https://academy.claude.com/verify/737e777665e8ea11356cb7690e56df03",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "Claude Code in action",
-    description:
-      "Integrating Claude Code into a development workflow through practical coding tasks.",
-    image: "/static/images/credentials/anthropic/claude-code-in-action.webp",
-    verify:
-      "https://academy.claude.com/verify/9fc17fa4c867ea0f4e0f85207f556a7a",
+      "https://academy.claude.com/verify/0cbeec1f6afc559d6c6108268b61c540",
     tags: ["Anthropic"],
   },
   {
@@ -74,52 +64,12 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
-    name: "Building with the Claude API",
-    description: "Integrating Claude into applications with the Claude API.",
-    image:
-      "/static/images/credentials/anthropic/building-with-the-claude-api.webp",
-    verify:
-      "https://academy.claude.com/verify/44276e3ca498d70aedcd0d56c05a2086",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "Introduction to Model Context Protocol",
+    name: "AI Fluency for builders",
     description:
-      "Building MCP servers and clients in Python with the core primitives that connect Claude to services.",
-    image:
-      "/static/images/credentials/anthropic/introduction-to-model-context-protocol.webp",
+      "The 4D Framework for builders, from acceptance tests to owning what ships.",
+    image: "/static/images/credentials/anthropic/ai-fluency-for-builders.webp",
     verify:
-      "https://academy.claude.com/verify/e6596042a765a0edff5b6d0559c578a9",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "Model Context Protocol: Advanced topics",
-    description:
-      "Production MCP patterns: sampling, notifications, file access and transports.",
-    image:
-      "/static/images/credentials/anthropic/model-context-protocol-advanced-topics.webp",
-    verify:
-      "https://academy.claude.com/verify/e37e25fb6b8f95276e8189fb0558d4a6",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "Introduction to agent skills",
-    description:
-      "Building, configuring and sharing Claude Code skills across teams and workflows.",
-    image:
-      "/static/images/credentials/anthropic/introduction-to-agent-skills.webp",
-    verify:
-      "https://academy.claude.com/verify/6a3cb289dc6798710765f6dd578a6db5",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "Introduction to subagents",
-    description:
-      "Using and creating Claude Code subagents to delegate tasks and manage context.",
-    image:
-      "/static/images/credentials/anthropic/introduction-to-subagents.webp",
-    verify:
-      "https://academy.claude.com/verify/46bc03f1c85d619f7213385520b8c78e",
+      "https://academy.claude.com/verify/8936b00dd893900f2cd8276f07c66e61",
     tags: ["Anthropic"],
   },
   {
@@ -133,12 +83,62 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
-    name: "Teaching AI Fluency",
+    name: "AI Fluency for small businesses",
     description:
-      "Teaching and assessing AI fluency in instructor-led settings.",
-    image: "/static/images/credentials/anthropic/teaching-ai-fluency.webp",
+      "Practical AI collaboration skills for small business teams through the 4D Framework.",
+    image:
+      "/static/images/credentials/anthropic/ai-fluency-for-small-businesses.webp",
     verify:
-      "https://academy.claude.com/verify/aeb85f93935026db98c54f6a5ce930a0",
+      "https://academy.claude.com/verify/f1da97a5fb6920794a65072736ae6284",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Model Context Protocol: Advanced topics",
+    description:
+      "Production MCP patterns: sampling, notifications, file access and transports.",
+    image:
+      "/static/images/credentials/anthropic/model-context-protocol-advanced-topics.webp",
+    verify:
+      "https://academy.claude.com/verify/e37e25fb6b8f95276e8189fb0558d4a6",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Introduction to Model Context Protocol",
+    description:
+      "Building MCP servers and clients in Python that connect Claude to services.",
+    image:
+      "/static/images/credentials/anthropic/introduction-to-model-context-protocol.webp",
+    verify:
+      "https://academy.claude.com/verify/e6596042a765a0edff5b6d0559c578a9",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Claude Code in action",
+    description:
+      "Integrating Claude Code into a development workflow through practical coding tasks.",
+    image: "/static/images/credentials/anthropic/claude-code-in-action.webp",
+    verify:
+      "https://academy.claude.com/verify/9fc17fa4c867ea0f4e0f85207f556a7a",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Introduction to agent skills",
+    description:
+      "Building, configuring and sharing Claude Code skills across teams and workflows.",
+    image:
+      "/static/images/credentials/anthropic/introduction-to-agent-skills.webp",
+    verify:
+      "https://academy.claude.com/verify/6a3cb289dc6798710765f6dd578a6db5",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Introduction to Claude Cowork",
+    description:
+      "Working with Claude on real files and steering multi-step work responsibly.",
+    image:
+      "/static/images/credentials/anthropic/introduction-to-claude-cowork.webp",
+    verify:
+      "https://academy.claude.com/verify/737e777665e8ea11356cb7690e56df03",
     tags: ["Anthropic"],
   },
   {
@@ -148,15 +148,6 @@ export const myCredentials: Credential[] = [
     image: "/static/images/credentials/anthropic/ai-fluency-for-educators.webp",
     verify:
       "https://academy.claude.com/verify/eddc0553a595a39c6bfe0129ec6f6833",
-    tags: ["Anthropic"],
-  },
-  {
-    name: "AI Fluency for students",
-    description:
-      "Responsible AI use for learning, career planning and academic work.",
-    image: "/static/images/credentials/anthropic/ai-fluency-for-students.webp",
-    verify:
-      "https://academy.claude.com/verify/03f994eb9ebef4b172014563a8a3a3f4",
     tags: ["Anthropic"],
   },
   {
@@ -170,13 +161,81 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
-    name: "AI Fluency for small businesses",
+    name: "Introduction to subagents",
     description:
-      "Practical AI collaboration skills for small business teams through the 4D Framework.",
+      "Using and creating Claude Code subagents to delegate tasks and manage context.",
     image:
-      "/static/images/credentials/anthropic/ai-fluency-for-small-businesses.webp",
+      "/static/images/credentials/anthropic/introduction-to-subagents.webp",
     verify:
-      "https://academy.claude.com/verify/f1da97a5fb6920794a65072736ae6284",
+      "https://academy.claude.com/verify/46bc03f1c85d619f7213385520b8c78e",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Deploying Claude Enterprise",
+    description:
+      "The five configuration decisions that shape a Claude Enterprise rollout.",
+    image:
+      "/static/images/credentials/anthropic/deploying-claude-enterprise-with-confidence.webp",
+    verify:
+      "https://academy.claude.com/verify/b9363707ee876ecd4c36671e8f15b3d9",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Introduction to Claude Tag",
+    description:
+      "Working with Claude as a Slack teammate, from single requests to ongoing work.",
+    image:
+      "/static/images/credentials/anthropic/introduction-to-claude-tag.webp",
+    verify:
+      "https://academy.claude.com/verify/815909b6b95727834d61b49e7b1346ca",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Building effective human-agent teams",
+    description:
+      "Moving teams from single-player to multiplayer AI with clear roles and norms.",
+    image:
+      "/static/images/credentials/anthropic/building-effective-human-agent-teams.webp",
+    verify:
+      "https://academy.claude.com/verify/4ac35ee325b19fefc915d5138c18b231",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Teaching AI Fluency",
+    description:
+      "Teaching and assessing AI fluency in instructor-led settings.",
+    image: "/static/images/credentials/anthropic/teaching-ai-fluency.webp",
+    verify:
+      "https://academy.claude.com/verify/aeb85f93935026db98c54f6a5ce930a0",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "AI Fluency for creative work",
+    description:
+      "Deciding where AI fits in a creative practice with the 4D Framework.",
+    image:
+      "/static/images/credentials/anthropic/ai-fluency-for-creative-work.webp",
+    verify:
+      "https://academy.claude.com/verify/35d13697e8bf9aa26232b27f3e02752c",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "AI Fluency for pK–12 educators",
+    description:
+      "The 4D Framework for pK–12 teaching, student data protection and AI ethics.",
+    image:
+      "/static/images/credentials/anthropic/ai-fluency-for-k-12-educators.webp",
+    verify:
+      "https://academy.claude.com/verify/fe275e476e1d57c1385fca09b0a4bd02",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "AI Fluency for students",
+    description:
+      "Responsible AI use for learning, career planning and academic work.",
+    image: "/static/images/credentials/anthropic/ai-fluency-for-students.webp",
+    verify:
+      "https://academy.claude.com/verify/03f994eb9ebef4b172014563a8a3a3f4",
     tags: ["Anthropic"],
   },
   {
@@ -253,7 +312,7 @@ export const myCredentials: Credential[] = [
   {
     name: "Vercel AI SDK Tutorial",
     description:
-      "Building LLM apps in TypeScript with the AI SDK: streaming, structured outputs, tool calls and agents.",
+      "Building LLM apps in TypeScript with the AI SDK: streaming, tools and agents.",
     image: "/static/images/credentials/aihero/vercel-ai-sdk-tutorial.png",
     verify: "https://www.aihero.dev/vercel-ai-sdk-tutorial",
     tags: ["AI Hero"],
