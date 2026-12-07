@@ -56,7 +56,7 @@ These steps apply only to badges from `academy.claude.com`:
 
 - Verify link: on the signed-in badge page (`/badges/<id>`), the `certUrl` parameter of the "Add to LinkedIn" link is the public `https://academy.claude.com/verify/<code>` page.
 - Image: open that verify page in a logged-out browser at device pixel ratio 2 with reduced motion. Show only the card (`main [class*="rounded-2xl"]` wider than 300px) on a black background, hide its shine overlay (`span.pointer-events-none.absolute.inset-0`), and save a PNG screenshot named `<slug>.png`. Then run `uv run scripts/claude-academy-badge.py public/static/images/credentials/anthropic <slug>.png...`.
-- Order: group entries by card color (clay, then sage, then lavender); within a color, the most technical and largest courses come first.
+- Order: group badges by card color (clay, then sage, then lavender); within a color, the most technical and largest courses come first. Academy courses without a badge (`course: true`, image from the course's `og:image`) go after all badges.
 - Names follow the badge title; drop a subtitle or "(beta)" only when the title would not fit two lines.
 
 ## Gotchas

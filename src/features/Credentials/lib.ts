@@ -45,6 +45,15 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
+    name: "Introduction to evals",
+    description:
+      "Choosing models by cost per task, building small evals and running them in CI.",
+    image: "/static/images/credentials/anthropic/introduction-to-evals.webp",
+    verify:
+      "https://academy.claude.com/verify/e447457725baab3a71b456d48f8d49d5",
+    tags: ["Anthropic"],
+  },
+  {
     name: "Claude 101",
     description:
       "Using Claude for everyday tasks, its core features and resources for advanced topics.",
@@ -161,6 +170,16 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
+    name: "Tool use with the Messages API",
+    description:
+      "Reliable, parallel and streamed tool calls, built-in tools and cutting their cost.",
+    image:
+      "/static/images/credentials/anthropic/tool-use-with-the-messages-api.webp",
+    verify:
+      "https://academy.claude.com/verify/f7fd289bf2e86cfa84071aafc81a801a",
+    tags: ["Anthropic"],
+  },
+  {
     name: "Introduction to subagents",
     description:
       "Using and creating Claude Code subagents to delegate tasks and manage context.",
@@ -237,6 +256,15 @@ export const myCredentials: Credential[] = [
     verify:
       "https://academy.claude.com/verify/03f994eb9ebef4b172014563a8a3a3f4",
     tags: ["Anthropic"],
+  },
+  {
+    name: "The AI-native SDLC playbook",
+    description:
+      "Bringing Claude into each SDLC stage so reviews keep pace with AI-written code.",
+    image: "/static/images/credentials/anthropic/ai-native-sdlc-playbook.webp",
+    verify: "https://academy.claude.com/courses/ai-native-sdlc-playbook",
+    tags: ["Anthropic"],
+    course: true,
   },
   {
     name: "GitHub Foundations",
