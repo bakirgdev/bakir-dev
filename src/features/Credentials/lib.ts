@@ -170,6 +170,25 @@ export const myCredentials: Credential[] = [
     tags: ["Anthropic"],
   },
   {
+    name: "Claude on Google Cloud",
+    description:
+      "Building and deploying Claude on Google Cloud: tool use, RAG and agents in production.",
+    image: "/static/images/credentials/anthropic/claude-on-google-cloud.webp",
+    verify:
+      "https://academy.claude.com/verify/4a18e5039df226dd32f4849202c5d551",
+    tags: ["Anthropic"],
+  },
+  {
+    name: "Claude with Amazon Bedrock",
+    description:
+      "Building and deploying Claude on AWS: tool use, RAG pipelines and agents in production.",
+    image:
+      "/static/images/credentials/anthropic/claude-with-amazon-bedrock.webp",
+    verify:
+      "https://academy.claude.com/verify/aef8589bb160259950307751055e40d9",
+    tags: ["Anthropic"],
+  },
+  {
     name: "Tool use with the Messages API",
     description:
       "Reliable, parallel and streamed tool calls, built-in tools and cutting their cost.",
