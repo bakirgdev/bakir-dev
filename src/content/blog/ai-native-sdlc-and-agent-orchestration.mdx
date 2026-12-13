@@ -1,0 +1,123 @@
+export const metadata = {
+  title: "AI-Native SDLC and Orchestration: Making AI Coding Reliable",
+  description:
+    "What an AI-native SDLC is, how an orchestrator with worker agents fits in, and seven practices that make AI coding agents reliable, from two open-source setups.",
+  published: "2026-12-13",
+};
+
+An **AI-native SDLC** is a software development lifecycle rebuilt around coding agents: agents do most of the work in every stage, each stage hands off to the next through a committed file, and people approve at gates. **Agent orchestration** applies the same idea inside a single session: a lead model plans, delegates and verifies, while cheaper worker agents implement and a fresh reviewer checks the result.
+
+This autumn I built one of each for Claude Code, both open source: [ai-native-sdlc](https://github.com/bakirgdev/ai-native-sdlc), my implementation of Anthropic's [AI-native SDLC playbook](https://claude.com/resources/articles/the-ai-native-sdlc-playbook), and [Omega](https://github.com/bakirgdev/omega), an orchestrator mode. This post is not a tour of either. It is what building and running them taught me about getting reliable work out of AI coding agents, and almost all of it applies whatever tools you use.
+
+## Why AI coding needs a process now
+
+Writing code stopped being the slow part. Anthropic's playbook, published in August 2026, opens with "Code is no longer the bottleneck" and names where the time went: "The bottleneck moves to the steps to the left and right of the build phase." Planning, review, testing and deployment still run at human speed.
+
+The numbers say the same thing from the developer side:
+
+- In the [2025 Stack Overflow survey](https://survey.stackoverflow.co/2025/ai), 84% of developers used or planned to use AI tools, 46% distrusted the accuracy of their output, and 66% named "AI solutions that are almost right, but not quite" as their top frustration. In the [2026 results](https://stackoverflow.blog/2026/10/06/tales-from-the-2026-developer-survey-results/), 48% said they trust AI output when they can verify it.
+- [METR's 2025 study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) found experienced open-source developers took 19% longer with AI tools while believing they had been sped up by 20%. Its [February 2026 update](https://metr.org/blog/2026-02-24-uplift-update/) says developers are likely faster now, but that selection effects make the size of the gain hard to measure.
+- Google's [2025 DORA report](https://cloud.google.com/blog/products/ai-machine-learning/announcing-the-2025-dora-report) puts it in one line: "AI doesn't fix a team; it amplifies what's already there." It still found a negative relationship between AI adoption and delivery stability.
+
+Better models alone won't fix that. What decides whether AI makes a team faster or just busier is the system around the model: what the agent reads, what it must prove, and who checks it.
+
+## Two axes: the lifecycle and the team
+
+The two setups attack that problem from different sides. An AI-native SDLC organizes **time**: the stages one change goes through. An orchestrator organizes **labor**: who does which part of one task.
+
+| | AI-native SDLC | Agent orchestration |
+| --- | --- | --- |
+| Organizes | The stages of one change, from idea to merged PR | The parts of one task, inside a session |
+| Handoff | Committed Markdown artifacts (`intent.md`, `spec.md`, `plan.md`) | Self-contained briefs out, short verified reports back |
+| Human role | Approves each stage at a gate | Sets the goal, reads a report whose checks were re-run |
+| Pays off on | Changes that need a paper trail and a reviewable plan | Multi-part work with independent pieces |
+| Overkill for | Typos and one-line fixes | Single-file edits and one dependent chain of steps |
+
+They compose. The build phase of the SDLC can run as an orchestrated session, and an orchestrator's brief is basically a small plan file.
+
+## Seven practices that make AI coding agents reliable
+
+### 1. Write the intent down before any code
+
+The playbook's spine is a chain of files: "Every stage commits an artifact the next stage can read." An idea becomes `intent.md`, then a spec with numbered requirements, then a plan that names files, steps and a proof for each requirement. Nothing gets implemented until the plan is accepted.
+
+In my implementation every phase runs in its own fresh session and starts by reading the previous artifact. No phase depends on an earlier chat, so a long conversation never becomes the only place a decision lives. Git history doubles as the audit trail: who asked for what, what the agent produced, who approved it. Reviewing a one-page plan also takes far less effort than reviewing a 900-line diff that went in the wrong direction.
+
+### 2. Make the agent prove its work with something it can run
+
+Claude Code's own [best practices](https://code.claude.com/docs/en/best-practices) say it directly: "Claude stops when the work looks done. If it has nothing to run that tells it whether the work actually is done, 'looks done' is all it has to go on."
+
+So both setups revolve around one command that returns pass or fail. In the SDLC, a commit gate blocks code commits until that command passes, a bug fix starts with a failing test committed before the fix, and a dedicated test-writer agent is limited to test files by a hook, so it can't "fix" a failing test by changing the code it tests. In Omega, every worker reports the exact command it ran with its output, and the orchestrator runs it again before it tells me anything.
+
+### 3. Get a second opinion from a context that didn't write the code
+
+A model reviewing its own work in the same context shares the assumptions that produced the bug. The same best-practices page is honest about what a subagent buys you: "You get parallelism or a fresh pair of eyes out of it, but not a smarter answer."
+
+The fresh pair of eyes is the part worth paying for. Both setups give the reviewer the brief or plan and the diff, never the author's reasoning, and Omega's reviewer is told to judge the code rather than the builder's report. A reviewer asked to find problems always finds some, so findings get verified before anything is fixed, and style notes are kept out of the way. The Claude Code team [shows what a full review system can do](https://claude.dev/blog/solving-code-review-at-anthropic/): with machines doing most of the reading, layered review and easy rollbacks, merged pull requests more than doubled from June to September 2026 while the share that had to be reverted fell by more than 40 percent.
+
+### 4. Enforce must-hold rules with hooks, not prompts
+
+Instructions in a prompt, a rule file or a skill are advisory: the model usually follows them, and under pressure sometimes doesn't. A hook is code that runs on every tool call and can block it. In the SDLC, one hook blocks edits outside the task folder until the plan is accepted, and another blocks commits until the verify command passes.
+
+Be clear about the limits, though. My README says it plainly: the hooks are guardrails against mistakes, not a security boundary. A file written through a shell command skips an edit hook, so anything that truly must hold also belongs in CI and branch protection.
+
+### 5. Route each job to the cheapest model that does it well
+
+Omega runs the lead on Opus for planning, briefs and verification, implementation on Sonnet, and codebase search on Haiku. Anthropic's [cost and intelligence guide](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence) measured that split on work larger than one context window: Opus with Sonnet subagents "cost about a third less than one Claude Opus 5.5 session per part at its default effort, and scored about the same." Haiku subagents on a coding benchmark cut cost per attempt by 32% but lowered the pass rate by about 4 percentage points.
+
+The same guide holds the caveat most multi-agent tutorials skip: "When the work is one dependent chain, or fits in a single context without a long cost tail, the orchestrator's model alone at lower effort came out ahead in every case measured." Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) used about 15 times the tokens of a chat. Delegation is a tool for parallel, noisy or oversized work, not a default.
+
+### 6. Treat context as a budget
+
+Chroma's [Context Rot research](https://www.trychroma.com/research/context-rot) found that model performance "degrades as input length increases, often in surprising and non-uniform ways," even on simple tasks. Anthropic's guide to [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) calls context "a finite resource with diminishing marginal returns."
+
+Claude Code now adds that "Running out of context is rarely the problem anymore." That matches what I see: running out is no longer the issue, but quality and cost degrade well before you hit the limit. So my SDLC setup has a context gate that suggests `/compact` with a drafted focus at 200K tokens and pauses tools shortly past 350K until you compact, instead of waiting for auto-compaction near the 1M limit. Omega keeps test logs and wide searches inside workers, whose reports are capped at about 15 lines plus check output, and phase-per-session handoffs keep each session small by design.
+
+### 7. Scale review and human attention to risk
+
+Not every change deserves the same scrutiny. In my setup the plan sets a risk tier: low, medium or high. If the diff touches CI workflows, agent configuration or `CLAUDE.md`, the deploy phase raises it to high, because those files change how every future session behaves. Review depth follows the tier, review rounds are capped at three, and medium and high risk merges always need a person's yes. The playbook's rule for production is the right default: "The agent does everything up to the production gate and nothing past it."
+
+## Lessons I didn't expect
+
+Running both setups on real work changed them more than designing them did:
+
+- **A script beats an instruction file for anything deterministic.** Omega's first installer was a document Claude followed step by step. I replaced it with a plain `install.sh`: same result every time, no tokens, nothing to misread.
+- **Prompt files are an attack surface.** Omega reads its orchestrator prompt only from the user's home folder. A copy inside a cloned repo would reach the system prompt before Claude Code's workspace trust check.
+- **Turn caps that look safe cut real runs short.** Lower limits on worker turns produced partial work, so the caps went up and a capped worker now returns output the orchestrator can resume.
+- **The process should report its own friction.** Every SDLC phase records where the flow itself got in the way, and the deploy phase routes each note to an issue, a project task or the bin. The repo's first three issues were notes like these, collected while running one task through all six phases, and each one became a fix.
+
+## When this is overkill
+
+For a typo, a one-file fix or a quick question, all of this is ceremony. Use a plain session. Omega's own README says to skip it for single-file fixes and work where each step depends on the last, because extra agents add cost and latency without improving the result. A tiny two-part test run cost $0.53 end to end; the payoff grows with tasks that have more independent parts.
+
+## How to start without adopting anything
+
+You don't need either repo to get most of the benefit:
+
+1. Give the agent one command that proves the project works, and make running it part of "done".
+2. For any non-trivial change, have the agent write a short plan file first, and review the plan before any code exists.
+3. For bug fixes, commit the failing test before the fix.
+4. Review the diff in a fresh session that sees only the plan and the diff.
+5. Move one rule that must always hold from your prompt into a hook or a CI check.
+6. Use a cheaper model for search and bulk edits; keep the expensive one for planning and review.
+7. Start a new session at each natural break, and hand off through the file, not the chat.
+
+## FAQ
+
+### What is an AI-native SDLC?
+
+An AI-native SDLC is a software lifecycle where AI agents do most of the work in planning, design, build, test, deploy and maintenance, while people stay accountable for decisions that need judgment. Each stage commits an artifact, such as `intent.md`, `spec.md` or `plan.md`, that the next stage reads, which also creates an audit trail.
+
+### What is the difference between an AI-native SDLC and agent orchestration?
+
+An AI-native SDLC structures the stages a change moves through over time, with human approval at each gate. Agent orchestration structures one task: a lead model writes briefs, worker agents implement them in parallel, and a fresh reviewer checks the diff. The two combine well, for example by orchestrating the build stage.
+
+### Do multi-agent setups write better code?
+
+Not by default. Splitting a task across agents adds parallelism and an independent reviewer, but not a smarter answer, and it costs far more tokens. Anthropic measured orchestration paying off on work larger than one context window, while a single model at lower effort did better on work that is one dependent chain.
+
+### Do these practices only work with Claude Code?
+
+No. Committed plan files, a single pass-or-fail check, test-first bug fixes, fresh-context review, deterministic gates and risk-based human approval work with any coding agent. My two implementations use Claude Code features such as hooks, skills and subagents, but the practices behind them are tool-agnostic.
+
+Both repositories are MIT-licensed if you want to read how each practice is wired: [ai-native-sdlc](https://github.com/bakirgdev/ai-native-sdlc) and [Omega](https://github.com/bakirgdev/omega). For the business side of the same ideas, what they change for a client's project, see [AI-native software development: what it means for your product](https://sanjacklee.digital/blog/ai-native-software-development-what-it-means-for-your-product) on my company's blog.
