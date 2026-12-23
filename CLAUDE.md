@@ -73,7 +73,7 @@ These steps apply only to badges from `academy.claude.com`:
 
 ## Deployment
 
-Dokploy on a VPS builds the `Dockerfile` on every push to `main` and serves port 3002 behind Cloudflare. No env vars or build args are needed.
+Dokploy on a VPS builds the `Dockerfile` on every push to `main` and serves port 3002 behind Cloudflare, which sets the HSTS header (not `next.config.ts`). No env vars or build args are needed.
 
 The Dockerfile follows Next's `with-docker` example on `node:26-slim`. Node 25+ ships without corepack, so it installs the pnpm version from `packageManager` with npm. pnpm 12 fails with `ERR_PNPM_UNRECOGNIZED_WORKSPACE_SETTINGS` on unknown keys in `pnpm-workspace.yaml`.
 
