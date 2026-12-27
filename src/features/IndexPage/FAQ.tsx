@@ -36,21 +36,17 @@ const faqs = [
 
 export function FAQ() {
   return (
-    <section aria-labelledby="faq-heading">
-      <h2
-        id="faq-heading"
-        className="mb-10 text-center text-4xl font-bold tracking-tight"
-      >
+    <section>
+      <h2 className="mb-10 text-center text-4xl font-bold tracking-tight">
         FAQ
       </h2>
 
-      <Accordion className="mx-auto max-w-prose">
-        {faqs.map((faq, i) => (
+      <Accordion hiddenUntilFound className="mx-auto max-w-prose">
+        {faqs.map((faq) => (
           <AccordionItem
             key={faq.question}
             value={faq.question}
-            className="motion-preset-expand"
-            style={{ animationDelay: `${i * 30}ms` }}
+            className="reveal"
           >
             <AccordionTrigger className="text-base hover:no-underline">
               {faq.question}

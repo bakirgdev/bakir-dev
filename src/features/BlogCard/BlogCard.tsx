@@ -13,15 +13,15 @@ import {
 
 interface BlogCardProps {
   post: Post;
-  style?: React.CSSProperties;
+  // Level below the heading of the section the card sits in.
+  heading: "h2" | "h3";
 }
 
-export function BlogCard({ post, style }: BlogCardProps) {
+export function BlogCard({ post, heading: Heading }: BlogCardProps) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group motion-preset-slide-down rounded-xl focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-      style={style}
+      className="group rounded-xl reveal focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <Card className="h-full transition-colors group-hover:bg-muted/60">
         <CardHeader>
@@ -30,7 +30,7 @@ export function BlogCard({ post, style }: BlogCardProps) {
             {` · ${post.readingTime} min read`}
           </p>
           <CardTitle className="line-clamp-2 text-xl leading-tight">
-            <h2>{post.title}</h2>
+            <Heading>{post.title}</Heading>
           </CardTitle>
         </CardHeader>
         <CardContent className="grow">

@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Public_Sans } from "next/font/google";
 import { Footer } from "@/features/Footer/Footer";
 import { Navbar } from "@/features/Navbar/Navbar";
-import { rssAlternate, sharedOpenGraph } from "@/lib/metadata";
+import { rssAlternate } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
 const publicSans = Public_Sans({
@@ -13,18 +13,17 @@ const publicSans = Public_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.name, template: `%s | ${site.name}` },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.author, url: site.url }],
   creator: site.author,
   alternates: { types: rssAlternate },
-  openGraph: sharedOpenGraph,
   twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: site.colors.background,
   colorScheme: "dark",
 };
 

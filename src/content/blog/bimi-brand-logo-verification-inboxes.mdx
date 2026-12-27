@@ -1,13 +1,14 @@
 export const metadata = {
   title: "BIMI: Your Brand's Logo & Verification in Inboxes",
   description:
-    "Understand BIMI DNS records and how to add verified checkmarks to your emails. Learn setup steps, requirements, and benefits for small-to-medium businesses without the certificate complexity.",
+    "Understand BIMI DNS records and how to add verified checkmarks to your emails. Setup steps, requirements, which certificate Gmail needs, and benefits for small and medium businesses.",
   published: "2026-01-28",
+  updated: "2026-12-27",
 };
 
 Email has remained the backbone of business communication for decades, and yet phishing, spoofing, and impersonation attacks continue to erode customer trust. When someone receives an email, they have seconds to decide if it's legitimate or another scam. That's where BIMI comes in.
 
-BIMI stands for *Brand Indicators for Message Identification*. Simply put, it lets your business display a verified logo next to your emails in Gmail, Yahoo Mail, and Apple Mail inboxes. It's your brand's way of saying, "Yes, this email is really from us," without your customers having to think twice about it.
+BIMI stands for *Brand Indicators for Message Identification*. Simply put, it lets your business display a logo next to your emails in Gmail, Yahoo Mail, and Apple Mail inboxes. It's your brand's way of saying, "Yes, this email is really from us," without your customers having to think twice about it.
 
 If you're running a small-to-medium business and sending regular customer communications; whether that's invoices, newsletters, or transactional emails - BIMI can be a game-changer. In this guide, we'll walk through what BIMI is, how it works, why it matters for your business, and the practical steps to get it set up.
 
@@ -51,7 +52,7 @@ BIMI isn't a trivial setup, but it's also not impossible. Here are the hard requ
 
 **2. SPF and DKIM records** – Both should be configured and working. SPF specifies your authorized mail servers; DKIM adds a signature to your messages.
 
-**3. DMARC enforcement** – Your domain must have a DMARC policy set to either "quarantine" or "reject." If your DMARC is still at p=none (monitoring-only), you'll need to move past that first.
+**3. DMARC enforcement** – Your domain must have a DMARC policy set to either "quarantine" or "reject" and applied to all mail (`pct=100`, the default). If your DMARC is still at p=none (monitoring-only), you'll need to move past that first.
 
 **4. A square logo in SVG format** – Your logo must be:
    - Square shaped with no additional text
@@ -59,7 +60,7 @@ BIMI isn't a trivial setup, but it's also not impossible. Here are the hard requ
    - Publicly accessible over HTTPS
    - Clean and readable when scaled down to small sizes
 
-**5. A BIMI DNS record** – A TXT record pointing to your logo (and optionally, a certificate).
+**5. A BIMI DNS record** – A TXT record pointing to your logo (and to your certificate, which Gmail requires).
 
 The good news: items 1-4 are straightforward for most businesses. Item 5 is just a DNS entry you'll add alongside your other authentication records.
 
@@ -67,13 +68,13 @@ The good news: items 1-4 are straightforward for most businesses. Item 5 is just
 
 Here's where it gets slightly more complex, but don't worry—we'll keep it simple.
 
-To display a logo in Gmail and get a blue verified checkmark (like social media verification), you need a **Verified Mark Certificate (VMC)**. A VMC is a digital certificate issued by Certificate Authorities (like DigiCert or Entrust) that proves your business legally owns the logo and trademark.
+To display a logo in Gmail and get a blue verified checkmark (like social media verification), you need a **Verified Mark Certificate (VMC)**. A VMC is a digital certificate issued by Certificate Authorities (such as DigiCert, GlobalSign or SSL.com, see the [BIMI Group's list of issuers](https://bimigroup.org/vmc-issuers/)) that proves your business legally owns the logo and trademark.
 
 There's also a **Common Mark Certificate (CMC)**, which is newer and more accessible. A CMC lets you display your logo in Gmail without the blue checkmark, and works in Yahoo and other providers. It requires proof that you've been using the logo publicly for at least 12 months, but doesn't require a registered trademark.
 
-Here's the catch: VMCs cost between $1,000–$1,500 per year, which can be steep for small businesses. CMCs are cheaper and more practical for SMBs. Many businesses start with a CMC to test BIMI's impact, then upgrade to a VMC if the ROI justifies it.
+Here's the catch: VMCs cost roughly $800 to $1,750 per year depending on the issuer, which can be steep for small businesses. CMCs are cheaper and more practical for SMBs. Many businesses start with a CMC to test BIMI's impact, then upgrade to a VMC if the ROI justifies it.
 
-**For this guide, we're focusing on BIMI setup without diving into certificate purchasing**, since that's a separate business decision. You can implement BIMI with or without a certificate - the DNS record setup is the same.
+**For this guide, we're focusing on BIMI setup without diving into certificate purchasing**, since that's a separate business decision. The DNS record setup is the same either way, but [Gmail shows your logo only with a VMC or CMC](https://knowledge.workspace.google.com/admin/security/set-up-bimi). Without a certificate, expect it only in providers that don't require one, such as Yahoo Mail.
 
 ## Step-by-Step Setup Guide
 
@@ -81,7 +82,7 @@ Here's the catch: VMCs cost between $1,000–$1,500 per year, which can be steep
 
 Before touching BIMI, confirm that SPF, DKIM, and DMARC are correctly configured.
 
-Run a quick check using free tools like MXToolbox or Google's DMARC Inspector. You're looking for:
+Run a quick check using free tools like MXToolbox or dmarcian's DMARC Inspector. You're looking for:
 - ✅ SPF record exists and is valid
 - ✅ DKIM record is published and working
 - ✅ DMARC policy is set to p=quarantine or p=reject (not p=none)
@@ -119,11 +120,11 @@ Keep this URL handy, you'll need it in the next step.
 Now for the technical part. You'll add a TXT record to your DNS. The record looks like this: 
 
 ```
-_bimi.yourbusiness.com TXT "v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg"
+default._bimi.yourbusiness.com TXT "v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg"
 ```
 
 Breaking this down:
-- **_bimi.yourbusiness.com** – This is the record name. You're adding a subdomain called "_bimi" to your root domain.
+- **default._bimi.yourbusiness.com** – This is the record name. "default" is the BIMI selector that inbox providers look up, under a "_bimi" subdomain of your root domain.
 - **TXT** – This is the DNS record type.
 - **v=BIMI1** – This specifies the BIMI version (currently version 1).
 - **l=** – The "l" stands for logo. The value is the HTTPS URL to your SVG file.
@@ -133,7 +134,7 @@ If you're using a certificate, you'd also add an "a=" parameter pointing to the 
 v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg; a=https://yourbusiness.com/.well-known/bimi.pem
 ```
 
-But for now, the basic record without a certificate is sufficient.
+The basic record without a certificate is enough to start with, but Gmail won't show the logo until you add one.
 
 ### Step 5: Add the Record to Your DNS Provider
 
@@ -143,7 +144,7 @@ The exact steps vary by DNS provider (GoDaddy, Cloudflare, Route 53, etc.), but 
 2. Find the section for DNS records or zone management
 3. Create a new TXT record
 4. Enter the details:
-   - **Name/Host:** _bimi.yourbusiness.com
+   - **Name/Host:** default._bimi.yourbusiness.com (many DNS panels want only `default._bimi`)
    - **Type:** TXT
    - **Value:** v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg
 5. Save the record
@@ -154,8 +155,7 @@ DNS changes take time to propagate—usually 15 minutes to 24 hours.
 
 After your DNS record is live, verify it using free tools:
 - **MXToolbox BIMI Lookup** – Checks if your BIMI record is published correctly
-- **Google's BIMI Checker** – Validates format and logo display
-- **BIMI Inspector** – Provides detailed diagnostics
+- **BIMI Inspector** by the BIMI Group – Validates the format and provides detailed diagnostics
 
 These tools will confirm whether your record is valid and accessible. They'll also preview how your logo appears in email clients.
 
@@ -183,7 +183,7 @@ DNS changes aren't instant. If your record isn't appearing in lookups, wait a fe
 
 **Challenge 5: Certificate Costs**
 
-If you decide to pursue a Verified Mark Certificate for Gmail's blue checkmark, expect to budget $1,000–$1,500 annually. For many SMBs, starting with a Common Mark Certificate or testing BIMI without a certificate is a smarter financial move.
+If you decide to pursue a Verified Mark Certificate for Gmail's blue checkmark, expect to budget roughly $800 to $1,750 annually. For many SMBs, starting with a Common Mark Certificate, or testing in Yahoo Mail without a certificate, is a smarter financial move.
 
 ## Measuring BIMI's Impact
 

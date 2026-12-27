@@ -1,13 +1,7 @@
 export function About() {
   return (
-    <section
-      aria-labelledby="about-heading"
-      className="mx-auto flex max-w-prose flex-col gap-4 text-pretty text-lg text-muted-foreground reveal"
-    >
-      <h2
-        id="about-heading"
-        className="mb-6 text-center text-4xl font-bold tracking-tight text-foreground"
-      >
+    <section className="mx-auto flex max-w-prose flex-col gap-4 text-pretty text-lg text-muted-foreground reveal">
+      <h2 className="mb-6 text-center text-4xl font-bold tracking-tight text-foreground">
         About
       </h2>
       <p>

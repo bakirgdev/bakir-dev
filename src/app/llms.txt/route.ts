@@ -1,4 +1,5 @@
 import { getPosts } from "@/lib/blog";
+import { pages } from "@/lib/pages";
 import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -11,7 +12,7 @@ export async function GET() {
 
 > ${site.description}
 
-${site.author}: ${site.bio} Contact channels are on the [links page](${site.url}/links).
+${site.author}: ${site.bio} Available for projects through [${site.company.name}](${site.company.url}). Contact: ${site.email}.
 
 ## Blog
 
@@ -19,9 +20,7 @@ ${posts.map((post) => `- [${post.title}](${site.url}/blog/${post.slug}): ${post.
 
 ## Pages
 
-- [Home](${site.url}): Who I am and what I do
-- [Links](${site.url}/links): GitHub, LinkedIn, company website and other contact channels
-- [Credentials](${site.url}/credentials): Certifications, badges and completed courses
+${pages.map((page) => `- [${page.title}](${new URL(page.path, site.url).href}): ${page.summary}`).join("\n")}
 
 ## Optional
 

@@ -15,14 +15,15 @@ import { cn } from "@/shadcn/lib/utils";
 
 interface CredentialCardProps {
   credential: Credential;
-  style?: React.CSSProperties;
+  // The first card holds the largest above-the-fold image.
+  priority: boolean;
 }
 
-export function CredentialCard({ credential, style }: CredentialCardProps) {
+export function CredentialCard({ credential, priority }: CredentialCardProps) {
   const action = credential.course ? "View course" : "Verify";
 
   return (
-    <Card className="h-full pt-0 motion-preset-slide-down-sm" style={style}>
+    <Card className="h-full pt-0 reveal">
       <div className="relative aspect-4/3 w-full bg-muted/50">
         <Image
           src={credential.image}
@@ -30,6 +31,7 @@ export function CredentialCard({ credential, style }: CredentialCardProps) {
           fill
           sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="object-contain p-1"
+          {...(priority && { loading: "eager", fetchPriority: "high" })}
         />
       </div>
 

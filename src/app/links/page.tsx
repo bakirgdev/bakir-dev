@@ -24,6 +24,8 @@ export const metadata = pageMetadata({
   path: "/links",
 });
 
+const displayUrl = (url: string) => url.replace(/^https:\/\/(www\.)?|\/$/g, "");
+
 const links = [
   {
     title: "Email",
@@ -33,13 +35,13 @@ const links = [
   },
   {
     title: "GitHub",
-    description: "github.com/bakirgdev",
+    description: displayUrl(site.links.github),
     href: site.links.github,
     icon: GithubIcon,
   },
   {
     title: "LinkedIn",
-    description: "linkedin.com/in/bakirgdev",
+    description: displayUrl(site.links.linkedin),
     href: site.links.linkedin,
     icon: Linkedin02Icon,
   },
@@ -51,13 +53,13 @@ const links = [
   },
   {
     title: site.company.name,
-    description: "sanjacklee.digital",
+    description: displayUrl(site.company.url),
     href: site.company.url,
     icon: OfficeIcon,
   },
   {
     title: "Buy Me a Coffee",
-    description: "buymeacoffee.com/bakirgdev",
+    description: displayUrl(site.links.buyMeACoffee),
     href: site.links.buyMeACoffee,
     icon: Coffee01Icon,
   },
@@ -69,12 +71,10 @@ export default function LinksPage() {
       <PageHeading title="Links" subtitle="Connect with me across the web" />
 
       <ul className="mx-auto flex max-w-md flex-col gap-2">
-        {links.map((link, i) => (
+        {links.map((link) => (
           <li key={link.title}>
             <Item
               variant="outline"
-              className="motion-preset-slide-down"
-              style={{ animationDelay: `${i * 50}ms` }}
               render={
                 <a
                   href={link.href}

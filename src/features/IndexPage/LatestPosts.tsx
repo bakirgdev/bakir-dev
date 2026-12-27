@@ -9,24 +9,14 @@ export async function LatestPosts() {
   const posts = (await getPosts()).slice(0, 3);
 
   return (
-    <section
-      aria-labelledby="latest-posts-heading"
-      className="flex flex-col items-center gap-10"
-    >
-      <h2
-        id="latest-posts-heading"
-        className="text-center text-4xl font-bold tracking-tight"
-      >
+    <section className="flex flex-col items-center gap-10">
+      <h2 className="text-center text-4xl font-bold tracking-tight">
         Latest posts
       </h2>
 
       <div className="grid w-full grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post, i) => (
-          <BlogCard
-            key={post.slug}
-            post={post}
-            style={{ animationDelay: `${i * 50}ms` }}
-          />
+        {posts.map((post) => (
+          <BlogCard key={post.slug} post={post} heading="h3" />
         ))}
       </div>
 

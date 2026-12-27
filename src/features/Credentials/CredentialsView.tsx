@@ -24,18 +24,14 @@ export function CredentialsView() {
     <>
       <fieldset className="mb-10 flex flex-wrap justify-center gap-2">
         <legend className="sr-only">Filter credentials by issuer</legend>
-        {filters.map(({ label, tag }, i) => {
+        {filters.map(({ label, tag }) => {
           const isActive = activeTag === tag;
 
           return (
             <Badge
               key={label}
               variant={isActive ? "default" : "outline"}
-              className={cn(
-                "h-8 px-4 motion-preset-slide-down",
-                !isActive && "hover:bg-muted",
-              )}
-              style={{ animationDelay: `${i * 50}ms` }}
+              className={cn("h-8 px-4", !isActive && "hover:bg-muted")}
               render={
                 <button
                   type="button"
@@ -60,7 +56,7 @@ export function CredentialsView() {
           <CredentialCard
             key={credential.name}
             credential={credential}
-            style={{ animationDelay: `${i * 50}ms` }}
+            priority={i === 0}
           />
         ))}
       </div>

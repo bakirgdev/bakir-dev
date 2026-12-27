@@ -25,12 +25,14 @@ export default async function OpengraphImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: "#0a0a0a",
+        background: site.colors.background,
         color: "#fafafa",
-        borderBottom: "16px solid #8ad13c",
+        borderBottom: `16px solid ${site.colors.primary}`,
       }}
     >
-      <div style={{ fontSize: 32, color: "#8ad13c", fontWeight: 700 }}>
+      <div
+        style={{ fontSize: 32, color: site.colors.primary, fontWeight: 700 }}
+      >
         {site.name}
       </div>
       <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.15 }}>

@@ -7,13 +7,9 @@ export function PageHeading({
 }) {
   return (
     <div className="mb-10 text-center">
-      <h1 className="text-4xl font-bold tracking-tight motion-preset-blur-down-lg">
-        {title}
-      </h1>
+      <h1 className="text-4xl font-bold tracking-tight">{title}</h1>
       {subtitle && (
-        <p className="mt-2 text-lg text-muted-foreground motion-preset-blur-down-lg motion-delay-100">
-          {subtitle}
-        </p>
+        <p className="mt-2 text-lg text-muted-foreground">{subtitle}</p>
       )}
     </div>
   );

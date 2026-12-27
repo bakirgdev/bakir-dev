@@ -5,7 +5,7 @@ import Link from "next/link";
 import type { BlogPosting, WithContext } from "schema-dts";
 import { author, JsonLD } from "@/features/JsonLD/JsonLD";
 import { formatDate, getPost, getPosts, type Post } from "@/lib/blog";
-import { rssAlternate, sharedOpenGraph } from "@/lib/metadata";
+import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 import { cn } from "@/shadcn/lib/utils";
 
@@ -21,23 +21,16 @@ export async function generateMetadata({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPost(slug);
-  const path = `/blog/${slug}`;
 
-  return {
+  return pageMetadata({
     title: post.title,
     description: post.description,
-    alternates: { canonical: path, types: rssAlternate },
-    openGraph: {
-      ...sharedOpenGraph,
-      type: "article",
-      title: post.title,
-      description: post.description,
-      url: path,
+    path: `/blog/${slug}`,
+    article: {
       publishedTime: post.published,
       modifiedTime: post.updated ?? post.published,
-      authors: [site.url],
     },
-  };
+  });
 }
 
 export default async function BlogPostPage({
@@ -72,9 +65,17 @@ export default async function BlogPostPage({
     <>
       <JsonLD code={blogPostingSchema} />
 
-      <article className="prose mx-auto w-full max-w-prose wrap-break-word text-pretty motion-preset-blur-down-sm dark:prose-invert prose-headings:scroll-mt-6 prose-headings:[&_a]:text-inherit prose-headings:[&_a]:no-underline prose-a:text-primary prose-a:underline-offset-4 prose-pre:bg-muted prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-normal">
+      <article className="prose mx-auto w-full max-w-prose wrap-break-word text-pretty dark:prose-invert prose-headings:scroll-mt-6 prose-headings:[&_a]:text-inherit prose-headings:[&_a]:no-underline prose-a:text-primary prose-a:underline-offset-4 prose-pre:bg-muted prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-muted [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-normal">
         <header className="not-prose mb-10">
           <p className="text-sm text-muted-foreground">
+            <Link
+              href="/"
+              rel="author"
+              className="text-foreground underline underline-offset-4"
+            >
+              {site.author}
+            </Link>
+            {" · "}
             <time dateTime={post.published}>{formatDate(post.published)}</time>
             {post.updated && (
               <>
