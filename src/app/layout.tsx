@@ -11,14 +11,17 @@ const publicSans = Public_Sans({
   variable: "--font-sans",
 });
 
+const title = { default: site.title, template: `%s | ${site.name}` };
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: site.title, template: `%s | ${site.name}` },
+  title,
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.author, url: site.url }],
   creator: site.author,
   alternates: { types: rssAlternate },
+  openGraph: { title },
   twitter: { card: "summary_large_image" },
 };
 

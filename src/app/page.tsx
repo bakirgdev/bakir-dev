@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import type { ProfilePage, WebSite, WithContext } from "schema-dts";
 import { About } from "@/features/IndexPage/About";
 import { CTA } from "@/features/IndexPage/CTA";
@@ -9,15 +8,11 @@ import { author, JsonLD } from "@/features/JsonLD/JsonLD";
 import { pageMetadata } from "@/lib/metadata";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  ...pageMetadata({
-    title: site.title,
-    description: site.description,
-    path: "/",
-  }),
-  // Skips the "%s | bakir.dev" template.
-  title: { absolute: site.title },
-};
+export const metadata = pageMetadata({
+  title: site.title,
+  description: site.description,
+  path: "/",
+});
 
 const profileSchema: WithContext<ProfilePage> = {
   "@context": "https://schema.org",
