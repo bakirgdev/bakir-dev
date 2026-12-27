@@ -60,6 +60,16 @@
   --ring: oklch(0.556 0 0);
 }
 
+/* Drops a popover under the right edge of its button; the inset is for browsers without anchor positioning. */
+@utility popover-below {
+  inset: 4.5rem 1rem auto auto;
+  @supports (position-area: bottom) {
+    inset: auto;
+    margin-block-start: 0.5rem;
+    position-area: bottom span-left;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

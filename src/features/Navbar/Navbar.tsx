@@ -28,7 +28,7 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="relative flex items-center justify-between gap-6 py-4 md:justify-start">
+    <header className="flex items-center justify-between gap-6 py-4 md:justify-start">
       <Link href="/" aria-label={`${site.name} home`}>
         <Image
           src="/static/images/logo.png"
@@ -54,7 +54,7 @@ export function Navbar() {
         <ul
           id="site-menu"
           popover="auto"
-          className="absolute inset-auto top-18 right-4 w-[min(80dvw,20rem)] flex-col gap-1 rounded-xl border bg-popover p-2 text-popover-foreground shadow-lg open:flex md:static md:flex md:w-auto md:flex-row md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+          className="popover-below w-[min(80dvw,20rem)] flex-col gap-1 rounded-xl border bg-popover p-2 text-popover-foreground shadow-lg open:flex md:static md:m-0 md:flex md:w-auto md:flex-row md:overflow-visible md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none"
         >
           {pages.map(({ title, path }) => (
             <li key={path}>

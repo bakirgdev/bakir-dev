@@ -18,7 +18,6 @@ export function BackToTop() {
         })
       }
       aria-label="Back to top"
-      className="reveal"
     >
       <HugeiconsIcon icon={ArrowUp02Icon} />
     </Button>

@@ -33,7 +33,7 @@ export function pageMetadata({
               url: "/opengraph-image.jpg",
               width: 1200,
               height: 630,
-              alt: site.title,
+              alt: site.name,
             },
           }),
     },

@@ -23,8 +23,8 @@ Verify a change with `pnpm lint`, then `pnpm build`. There are no tests. `./node
 - `src/features/<Feature>/`: one directory per UI section. Components use named exports (Next file conventions in `src/app/` keep default exports). MDX element overrides are in `src/features/MDX/`, wired in `src/mdx-components.tsx`.
 - `src/lib/site.ts`: site URL, author, home title and description, headline, bio, email, company, colors, social links. Single source for these values; there are no env vars. Headline and bio mirror the LinkedIn profile; the site names no employer other than SanJackLee Digital and lists no work history, education or projects.
 - `src/lib/blog.ts`: post discovery, validation, reading time.
-- `src/lib/pages.ts`: the static pages. The navbar, sitemap and `/llms.txt` derive from it, so a new page needs only an entry there.
-- `src/lib/metadata.ts`: `pageMetadata()`, used by every page.
+- `src/lib/pages.ts`: the static pages. The navbar, sitemap and `/llms.txt` derive from it, so a new page needs its route plus an entry there.
+- `src/lib/metadata.ts`: `pageMetadata()`, used by every indexable page.
 - `src/shadcn/`: shadcn/ui components exactly as the CLI generates them. Never edit them: customize at the call site (`className`, `render`, `buttonVariants()`), and update with `pnpm dlx shadcn@latest add <name> --overwrite`. The CLI does not install `@ui-sdk/react` and `@ui-sdk/core`: update both together with pnpm. UI SDK docs ship in `node_modules/@ui-sdk/react/docs/`. `cn` comes from the `cn` package (shadcn's replacement for clsx + tailwind-merge); `@/shadcn/lib/utils` re-exports it.
 - `public/static/images/`: images, referenced by string path (`src="/static/images/..."`) with explicit `width`/`height`.
 
@@ -65,13 +65,13 @@ These steps apply only to badges from `academy.claude.com`:
 - MDX plugins in `next.config.ts` are referenced by string name with JSON-serializable options. Turbopack cannot take plugin functions.
 - Segments that set `openGraph` replace the parent's object entirely. Always build page metadata with `pageMetadata()`. Pass `article` for blog posts: it leaves `images` out so the post's `opengraph-image.tsx` is used.
 - Dynamic metadata image routes need their own `generateStaticParams` (see `src/app/blog/[slug]/opengraph-image.tsx`) or they render on demand.
-- Scroll reveals use the `reveal` utility in `src/css/global.css`: a native scroll-driven animation (`animation-timeline: view()`), no JS. Translate only: fading text fails contrast mid-scroll. Never animate the LCP element (hero, page `h1`).
+- Scroll reveals use the `reveal` utility in `src/css/global.css`: a native scroll-driven animation (`animation-timeline: view()`), no JS. Translate only: fading text fails contrast mid-scroll. Never animate the LCP element (hero, page `h1`) or the footer (too close to the page end to finish).
 - Links styled as buttons use `buttonVariants()` on `<Link>`/`<a>`. Never nest a `<Button>` inside a link.
 - For lists of link `Item`s use `<ul>`/`<li>`, not `ItemGroup`: its `role="list"` does not allow `<a>` children (fails axe `aria-required-children`).
 - JSON-LD author references use the shared `author` object (stable `@id`) from `src/features/JsonLD/JsonLD.tsx`.
 - Dark mode only: `dark` is hardcoded on `<html>` and the color tokens in `src/css/global.css` have no light values.
 - `@layer ui-sdk;` must stay the first line of `src/css/global.css`, or UI SDK's own styles override Tailwind utilities.
-- The navbar is one `<nav>`: its list is a native `popover` below `md` and an inline row from `md`.
+- The navbar is one `<nav>`: its list is a native `popover` below `md` (placed by the `popover-below` utility) and an inline row from `md`.
 - The FAQ accordion uses `hiddenUntilFound`, which keeps the answers in the HTML for crawlers and find-in-page.
 - Biome skips `public/`, `src/shadcn/` and `pnpm-lock.yaml` (see `biome.json`).
 

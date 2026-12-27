@@ -74,7 +74,7 @@ There's also a **Common Mark Certificate (CMC)**, which is newer and more access
 
 Here's the catch: VMCs cost roughly $800 to $1,750 per year depending on the issuer, which can be steep for small businesses. CMCs are cheaper and more practical for SMBs. Many businesses start with a CMC to test BIMI's impact, then upgrade to a VMC if the ROI justifies it.
 
-**For this guide, we're focusing on BIMI setup without diving into certificate purchasing**, since that's a separate business decision. The DNS record setup is the same either way, but [Gmail shows your logo only with a VMC or CMC](https://knowledge.workspace.google.com/admin/security/set-up-bimi). Without a certificate, expect it only in providers that don't require one, such as Yahoo Mail.
+**For this guide, we're focusing on BIMI setup without diving into certificate purchasing**, since that's a separate business decision. A certificate only adds one parameter to the DNS record, but [Gmail shows your logo only with a VMC or CMC](https://knowledge.workspace.google.com/admin/security/set-up-bimi). Without a certificate, expect it only in providers that don't require one, such as Yahoo Mail.
 
 ## Step-by-Step Setup Guide
 
@@ -146,7 +146,7 @@ The exact steps vary by DNS provider (GoDaddy, Cloudflare, Route 53, etc.), but 
 4. Enter the details:
    - **Name/Host:** default._bimi.yourbusiness.com (many DNS panels want only `default._bimi`)
    - **Type:** TXT
-   - **Value:** v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg
+   - **Value:** v=BIMI1; l=https://yourbusiness.com/.well-known/bimi.svg (plus the `a=` parameter if you have a certificate)
 5. Save the record
 
 DNS changes take time to propagate—usually 15 minutes to 24 hours.
@@ -199,10 +199,10 @@ Most email platforms (Mailchimp, Klaviyo, etc.) let you segment performance by c
 
 ## Final Thoughts
 
-BIMI is one of those technologies that looks complicated at first but becomes straightforward once you break it down. The real legwork is getting your authentication foundation right (SPF, DKIM, DMARC). BIMI itself is just a DNS record pointing to your logo.
+BIMI is one of those technologies that looks complicated at first but becomes straightforward once you break it down. The real legwork is getting your authentication foundation right (SPF, DKIM, DMARC). BIMI itself is just a DNS record pointing to your logo, plus a certificate if you want Gmail to show it.
 
-For small-to-medium businesses, BIMI is a low-cost way to stand out, build customer trust, and improve email performance. Early adoption gives you a competitive edge, especially in industries like e-commerce, SaaS, and professional services where email is a primary communication channel.
+For small-to-medium businesses, BIMI is a practical way to stand out, build customer trust, and improve email performance. Early adoption gives you a competitive edge, especially in industries like e-commerce, SaaS, and professional services where email is a primary communication channel.
 
-If you're already managing email authentication, adding BIMI takes an afternoon. If you're starting from scratch, give yourself 6–8 weeks to get DMARC enforced, then a few hours to add the BIMI record.
+If you're already managing email authentication, adding BIMI takes an afternoon. If you're starting from scratch, give yourself 6–8 weeks to get DMARC enforced, then a few hours to add the BIMI record. If you want your logo in Gmail, add the time and yearly cost of a certificate.
 
 The return on investment—measurable increases in open rates, engagement, and brand recognition—is worth the effort. Your customers will see your logo, trust your emails more, and engage more often.
