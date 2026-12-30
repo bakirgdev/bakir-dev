@@ -1,4 +1,5 @@
 import {
+  Calendar03Icon,
   Coffee01Icon,
   GithubIcon,
   Linkedin02Icon,
@@ -20,7 +21,8 @@ import {
 
 export const metadata = pageMetadata({
   title: "Links",
-  description: "Email, GitHub, LinkedIn, WhatsApp and other ways to reach me.",
+  description:
+    "Book a call, or reach me by email, GitHub, LinkedIn and WhatsApp.",
   path: "/links",
 });
 
@@ -32,6 +34,12 @@ const links = [
     description: site.email,
     href: `mailto:${site.email}`,
     icon: MailEdit01Icon,
+  },
+  {
+    title: "Book a call",
+    description: "Free 30-minute video call",
+    href: site.links.booking,
+    icon: Calendar03Icon,
   },
   {
     title: "GitHub",

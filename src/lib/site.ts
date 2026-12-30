@@ -21,6 +21,8 @@ export const site = {
     github: "https://github.com/bakirgdev",
     linkedin: "https://www.linkedin.com/in/bakirgdev/",
     whatsapp: "https://wa.me/message/IOCLF6LNKAUWD1",
+    // Google Calendar appointment page of the personal Google account.
+    booking: "https://calendar.app.google/tUDccnH6m5cyLuZ29",
     buyMeACoffee: "https://buymeacoffee.com/bakirgdev",
   },
 } as const;

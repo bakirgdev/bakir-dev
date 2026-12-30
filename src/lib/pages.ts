@@ -5,7 +5,8 @@ export const pages = [
   {
     title: "Links",
     path: "/links",
-    summary: "Email, GitHub, LinkedIn, WhatsApp and company website",
+    summary:
+      "Email, call booking, GitHub, LinkedIn, WhatsApp and company website",
   },
   {
     title: "Credentials",
