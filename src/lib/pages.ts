@@ -3,6 +3,11 @@ export const pages = [
   { title: "Home", path: "/", summary: "Who I am and what I do" },
   { title: "Blog", path: "/blog", summary: "All posts, newest first" },
   {
+    title: "Projects",
+    path: "/projects",
+    summary: "Apps and open-source tools I have released, with links",
+  },
+  {
     title: "Links",
     path: "/links",
     summary:

@@ -21,7 +21,7 @@ Verify a change with `pnpm lint`, then `pnpm build`. There are no tests. `./node
 - `src/app/`: routes. Every page is statically prerendered; keep it that way (no request-time APIs).
 - `src/content/blog/*.mdx`: blog posts.
 - `src/features/<Feature>/`: one directory per UI section. Components use named exports (Next file conventions in `src/app/` keep default exports). MDX element overrides are in `src/features/MDX/`, wired in `src/mdx-components.tsx`.
-- `src/lib/site.ts`: site URL, author, home title and description, headline, bio, email, company, colors, social links. Single source for these values; there are no env vars. Headline and bio mirror the LinkedIn profile; the site names no employer other than SanJackLee Digital and lists no work history, education or projects.
+- `src/lib/site.ts`: site URL, author, home title and description, headline, bio, email, company, colors, social links. Single source for these values; there are no env vars. Headline and bio mirror the LinkedIn profile; the site names no employer other than SanJackLee Digital and lists no work history or education.
 - `src/lib/blog.ts`: post discovery, validation, reading time.
 - `src/lib/pages.ts`: the static pages. The navbar, sitemap and `/llms.txt` derive from it, so a new page needs its route plus an entry there.
 - `src/lib/metadata.ts`: `pageMetadata()`, used by every indexable page.
@@ -46,6 +46,10 @@ export const metadata = {
 `getPosts()` reads the directory and validates `metadata` with Zod, so a bad field fails the build. The slug, sitemap, RSS (`/blog/rss.xml`), `/llms.txt`, OG image and prev/next links derive from it.
 
 Code fences are highlighted at build time by `rehype-pretty-code` (Shiki). Headings get ids and anchor links from `rehype-slug` and `rehype-autolink-headings`.
+
+## Projects
+
+`src/features/Projects/lib.ts` lists the projects on `/projects`, ordered by impact; square icons live in `public/static/images/projects/`. List a project only once it has a public site or repo to link to: most of my repos are private, and a card without a link is not wanted. No status labels.
 
 ## Credentials
 
