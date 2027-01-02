@@ -1,5 +1,6 @@
 import {
   ComputerTerminal01Icon,
+  ServerStack01Icon,
   WorkflowSquare01Icon,
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
@@ -45,6 +46,15 @@ export const myProjects: Project[] = [
         label: "Blog post",
         href: "/blog/ai-native-sdlc-and-agent-orchestration",
       },
+    ],
+  },
+  {
+    name: "gh-runners",
+    description:
+      "Self-hosted GitHub Actions runners for many organizations and repositories from one Docker Compose service. Every job gets a fresh container and its own Docker daemon, one job at a time.",
+    visual: ServerStack01Icon,
+    links: [
+      { label: "GitHub", href: "https://github.com/bakirgdev/gh-runners" },
     ],
   },
 ];
